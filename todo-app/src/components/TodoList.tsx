@@ -11,10 +11,16 @@ interface ITodoList {
 export const TodoList = ({data, todoDeleteEvent, inputChangeEvent}: ITodoList) => {
 
     return (
-        <ul className="todo-list">
-            {data.map((el) => (
-                <TodoElement inputChangeEvent={inputChangeEvent} todoDeleteEvent={todoDeleteEvent} key={el.id} {...el} />
-            ))}
-        </ul>
+        <>
+            <div className="todo-counter">
+                Всего задач: {data.reduce((acc) => acc+1, 0)}
+            </div>
+            
+            <ul className="todo-list">
+                {data.map((el) => (
+                    <TodoElement inputChangeEvent={inputChangeEvent} todoDeleteEvent={todoDeleteEvent} key={el.id} {...el} />
+                ))}
+            </ul>
+        </>
     )
 }
